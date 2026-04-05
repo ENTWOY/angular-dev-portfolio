@@ -39,9 +39,21 @@ import { Skill } from '../../models/skill.model';
               </div>
             </div>
 
-            <p class="text-stone-600 dark:text-stone-300 leading-relaxed whitespace-pre-line">
+            <p class="text-stone-600 dark:text-stone-300 leading-relaxed mb-6">
               {{ profile.bio }}
             </p>
+
+            <ul class="space-y-4">
+              @for (highlight of profile.bioHighlights; track highlight.label) {
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent-500 shrink-0"></span>
+                  <p class="text-stone-600 dark:text-stone-300 leading-relaxed text-sm">
+                    <strong class="text-stone-800 dark:text-stone-100 font-semibold">{{ highlight.label }}</strong>
+                    — {{ highlight.description }}
+                  </p>
+                </li>
+              }
+            </ul>
           </div>
 
           <!-- Skills (right column) -->

@@ -38,7 +38,11 @@ import { PROFILE } from '../../data/profile.data';
                  class="text-stone-400 dark:text-stone-500
                         hover:text-accent-500 dark:hover:text-accent-400
                         transition-colors duration-200">
-                <span class="material-icons-outlined text-xl">{{ link.icon }}</span>
+                @if (link.iconType === 'devicon') {
+                  <i [class]="link.icon + ' text-xl'"></i>
+                } @else {
+                  <span class="material-icons-outlined text-xl">{{ link.icon }}</span>
+                }
               </a>
             }
           </div>

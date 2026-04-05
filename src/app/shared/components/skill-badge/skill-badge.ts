@@ -20,9 +20,13 @@ import { MatIconModule } from '@angular/material/icon';
                 transition-all duration-200 cursor-default">
       <!-- Icon -->
       @if (skill().icon) {
-        <mat-icon class="text-accent-500 text-xl opacity-70 group-hover:opacity-100 transition-opacity">
-          {{ skill().icon }}
-        </mat-icon>
+        @if (skill().iconType === 'devicon') {
+          <i [class]="skill().icon + ' text-2xl text-accent-500 opacity-70 group-hover:opacity-100 transition-opacity'"></i>
+        } @else {
+          <mat-icon class="text-accent-500 text-xl opacity-70 group-hover:opacity-100 transition-opacity">
+            {{ skill().icon }}
+          </mat-icon>
+        }
       }
 
       <!-- Content -->

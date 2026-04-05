@@ -50,7 +50,7 @@ import { Project } from '../../../models/project.model';
           @for (tech of project().technologies; track tech) {
             <span class="px-2 py-0.5 text-xs font-medium rounded-md
                          bg-stone-100 dark:bg-ink-600
-                         text-stone-600 dark:text-stone-300">
+                         text-stone-700 dark:text-stone-300">
               {{ tech }}
             </span>
           }
@@ -63,8 +63,8 @@ import { Project } from '../../../models/project.model';
                [href]="project().githubUrl"
                target="_blank"
                rel="noopener noreferrer"
-               class="text-stone-600 dark:text-stone-300 text-sm">
-              <mat-icon class="text-base mr-1">code</mat-icon>
+               class="text-stone-700 dark:text-stone-300 text-sm">
+              <i class="devicon-github-original text-base mr-1"></i>
               Source
             </a>
           }

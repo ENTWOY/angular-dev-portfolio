@@ -45,7 +45,7 @@ import { PROFILE } from '../../data/profile.data';
                   class="space-y-6">
               <mat-form-field appearance="outline" class="w-full">
                 <mat-label>Name</mat-label>
-                <input matInput formControlName="name" placeholder="Your name">
+                <input matInput formControlName="name" placeholder="Your name" class="!px-4 !py-3">
                 @if (contactForm.get('name')?.hasError('required') && contactForm.get('name')?.touched) {
                   <mat-error>Name is required</mat-error>
                 }
@@ -53,7 +53,7 @@ import { PROFILE } from '../../data/profile.data';
 
               <mat-form-field appearance="outline" class="w-full">
                 <mat-label>Email</mat-label>
-                <input matInput formControlName="email" type="email" placeholder="your.email&#64;example.com">
+                <input matInput formControlName="email" type="email" placeholder="your.email&#64;example.com" class="!px-4 !py-3">
                 @if (contactForm.get('email')?.hasError('required') && contactForm.get('email')?.touched) {
                   <mat-error>Email is required</mat-error>
                 }
@@ -65,7 +65,8 @@ import { PROFILE } from '../../data/profile.data';
               <mat-form-field appearance="outline" class="w-full">
                 <mat-label>Message</mat-label>
                 <textarea matInput formControlName="message"
-                          rows="5" placeholder="Tell me about your project or idea..."></textarea>
+                          rows="5" placeholder="Tell me about your project or idea..."
+                          class="!p-4"></textarea>
                 @if (contactForm.get('message')?.hasError('required') && contactForm.get('message')?.touched) {
                   <mat-error>Message is required</mat-error>
                 }
@@ -74,25 +75,25 @@ import { PROFILE } from '../../data/profile.data';
                 }
               </mat-form-field>
 
-              <button mat-flat-button
-                      type="submit"
-                      [disabled]="contactForm.invalid || submitted()"
-                      class="!rounded-lg !px-8 !py-2 !text-sm !font-medium
-                             !bg-accent-500 !text-stone-950
-                             hover:!bg-accent-400 !transition-colors
-                             disabled:!opacity-50 disabled:!cursor-not-allowed">
-                @if (submitted()) {
-                  <ng-container>
-                    <mat-icon class="mr-1 text-base">check</mat-icon>
-                    Sent!
-                  </ng-container>
-                } @else {
-                  <ng-container>
-                    <mat-icon class="mr-1 text-base">send</mat-icon>
-                    Send Message
-                  </ng-container>
-                }
-              </button>
+              <div class="pt-2">
+                <button mat-flat-button
+                        type="submit"
+                        [disabled]="contactForm.invalid || submitted()"
+                        class="!rounded-lg !px-8 !py-2.5 !text-sm !font-medium
+                               !bg-accent-500 !text-stone-950
+                               hover:!bg-accent-400 !transition-colors
+                               disabled:!opacity-50 disabled:!cursor-not-allowed">
+                  <span class="flex items-center gap-2">
+                    @if (submitted()) {
+                      <mat-icon class="!text-[18px] !w-[18px] !h-[18px] !leading-none">check</mat-icon>
+                      Sent!
+                    } @else {
+                      <mat-icon class="!text-[18px] !w-[18px] !h-[18px] !leading-none">send</mat-icon>
+                      Send Message
+                    }
+                  </span>
+                </button>
+              </div>
             </form>
           </div>
 
@@ -106,7 +107,7 @@ import { PROFILE } from '../../data/profile.data';
                   Email
                 </h4>
                 <a [href]="'mailto:' + profile.email"
-                   class="text-stone-700 dark:text-stone-300 hover:text-accent-500 transition-colors text-sm">
+                   class="text-stone-700 dark:text-stone-300 hover:text-accent-500 transition-colors text-sm font-medium">
                   {{ profile.email }}
                 </a>
               </div>
@@ -131,11 +132,15 @@ import { PROFILE } from '../../data/profile.data';
                     <a [href]="link.url"
                        target="_blank"
                        rel="noopener noreferrer"
-                       class="flex items-center gap-3 text-sm text-stone-600 dark:text-stone-400
+                       class="flex items-center gap-3 text-sm text-stone-700 dark:text-stone-400
                               hover:text-accent-500 dark:hover:text-accent-400 transition-colors group">
-                      <span class="material-icons-outlined text-lg group-hover:scale-110 transition-transform">
-                        {{ link.icon }}
-                      </span>
+                      @if (link.iconType === 'devicon') {
+                        <i [class]="link.icon + ' text-lg group-hover:scale-110 transition-transform'"></i>
+                      } @else {
+                        <span class="material-icons-outlined text-lg group-hover:scale-110 transition-transform">
+                          {{ link.icon }}
+                        </span>
+                      }
                       {{ link.name }}
                     </a>
                   }

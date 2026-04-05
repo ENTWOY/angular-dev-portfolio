@@ -6,6 +6,9 @@
 
 @import "tailwindcss";
 
+/* Use class-based dark mode (.dark on <html>) instead of prefers-color-scheme */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* --------------------------------------------------------------------------
    Design Tokens — Tailwind v4 @theme
    Neutral palette, generous whitespace, subtle motion
@@ -177,6 +180,14 @@ body {
 .dark .mat-mdc-form-field {
   --mdc-filled-text-field-container-color: var(--color-ink-600);
   --mdc-outlined-text-field-outline-color: var(--color-ink-500);
+}
+
+/* Form field light mode — improve outline visibility */
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-outline-color: var(--color-stone-300);
+  --mdc-outlined-text-field-hover-outline-color: var(--color-stone-400);
+  --mdc-outlined-text-field-label-text-color: var(--color-stone-600);
+  --mdc-outlined-text-field-input-text-color: var(--color-stone-800);
 }
 
 /* Chip styling */

@@ -4,6 +4,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { ThemeService } from '../../core/services/theme.service';
+import { PROFILE } from '../../data/profile.data';
 
 /** Navigation link definition */
 interface NavLink {
@@ -41,14 +42,14 @@ interface NavLink {
         </a>
 
         <!-- Desktop Nav Links -->
-        <div class="hidden md:flex items-center gap-1">
+        <div class="hidden md:flex items-center h-full gap-1">
           @for (link of navLinks; track link.path) {
             <a [routerLink]="link.path"
-               routerLinkActive="text-accent-500 bg-stone-100 dark:bg-ink-600"
+               routerLinkActive="!text-accent-500 !border-accent-500"
                [routerLinkActiveOptions]="{ exact: link.path === '/' }"
-               class="px-4 py-2 rounded-lg text-sm font-medium text-stone-600 dark:text-stone-300
-                      hover:text-stone-900 dark:hover:text-stone-100
-                      hover:bg-stone-100 dark:hover:bg-ink-600
+               class="px-4 h-full flex items-center border-b-2 border-transparent
+                      text-sm font-medium text-stone-600 dark:text-stone-300
+                      hover:text-accent-500 hover:border-accent-500
                       transition-all duration-200">
               {{ link.label }}
             </a>
@@ -57,7 +58,9 @@ interface NavLink {
           <!-- Dark mode toggle -->
           <button mat-icon-button
                   (click)="themeService.toggle()"
-                  class="ml-2 text-stone-500 dark:text-stone-400 hover:text-accent-500 transition-colors"
+                  class="flex items-center justify-center
+                         text-stone-500 dark:text-stone-400
+                         hover:text-accent-500 transition-colors mb-2"
                   aria-label="Toggle dark mode">
             <mat-icon>{{ themeService.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
           </button>
@@ -106,6 +109,7 @@ interface NavLink {
 export class NavbarComponent {
   readonly themeService = inject(ThemeService);
   readonly mobileMenuOpen = signal(false);
+  readonly profile = PROFILE;
 
   readonly navLinks: NavLink[] = [
     { label: 'Home', path: '/', icon: 'home' },

@@ -25,7 +25,7 @@ import { Experience } from '../../../models/experience.model';
       </div>
 
       <!-- Content -->
-      <div class="flex-1 pb-2">
+      <div class="flex-1 pb-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
           <div>
             <h3 class="text-lg font-semibold text-stone-800 dark:text-stone-100">
@@ -40,7 +40,7 @@ import { Experience } from '../../../models/experience.model';
           </span>
         </div>
 
-        <p class="text-sm text-stone-500 dark:text-stone-400 leading-relaxed mb-3">
+        <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed mb-3">
           {{ experience().description }}
         </p>
 
@@ -49,7 +49,7 @@ import { Experience } from '../../../models/experience.model';
           @for (tech of experience().technologies; track tech) {
             <span class="px-2 py-0.5 text-xs font-medium rounded-md
                          bg-stone-100 dark:bg-ink-600
-                         text-stone-600 dark:text-stone-300">
+                         text-stone-700 dark:text-stone-300">
               {{ tech }}
             </span>
           }

@@ -56,7 +56,7 @@ import { PROFILE } from '../../data/profile.data';
         </p>
 
         <!-- Tagline -->
-        <p class="mt-6 text-base text-stone-400 dark:text-stone-500 max-w-md mx-auto leading-relaxed
+        <p class="mt-6 text-base text-stone-500 dark:text-stone-500 max-w-md mx-auto leading-relaxed
                   animate-fade-in-up delay-300">
           {{ profile.tagline }}
         </p>
@@ -75,8 +75,8 @@ import { PROFILE } from '../../data/profile.data';
           <a mat-stroked-button
              routerLink="/contact"
              class="!rounded-lg !px-8 !py-2 !text-sm !font-medium
-                    !border-stone-300 dark:!border-ink-500
-                    !text-stone-600 dark:!text-stone-300
+                    !border-stone-400 dark:!border-ink-500
+                    !text-stone-700 dark:!text-stone-300
                     hover:!border-accent-400 hover:!text-accent-600
                     !transition-colors">
             <mat-icon class="mr-1 text-base">mail</mat-icon>
@@ -86,7 +86,7 @@ import { PROFILE } from '../../data/profile.data';
 
         <!-- Scroll indicator -->
         <div class="mt-20 animate-fade-in delay-700">
-          <div class="flex flex-col items-center gap-2 text-stone-300 dark:text-stone-600">
+          <div class="flex flex-col items-center gap-2 text-stone-400 dark:text-stone-600">
             <span class="text-xs tracking-widest uppercase">Scroll</span>
             <mat-icon class="animate-bounce text-sm">expand_more</mat-icon>
           </div>
