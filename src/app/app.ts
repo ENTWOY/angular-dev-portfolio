@@ -1,12 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+/**
+ * App — Root component.
+ * Renders the router outlet which resolves to the Shell layout.
+ */
 @Component({
   selector: 'app-root',
+  standalone: true,
   imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  template: `<router-outlet />`,
 })
-export class App {
-  protected readonly title = signal('angular-developer-portfolio');
-}
+export class App {}
